@@ -1,0 +1,86 @@
+{% load static %}
+<button class="help-button" type="button" id="openHelp" aria-label="Aide sur cette page" title="Aide sur cette page">?</button>
+
+<div class="help-overlay" id="helpOverlay" aria-hidden="true">
+    <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+        <button class="help-close" type="button" id="closeHelp" aria-label="Fermer">×</button>
+
+        {% with page=request.resolver_match.url_name %}
+            {% if page == 'dashboard' %}
+                <h2 id="helpTitle">Aide — Tableau de bord</h2>
+                <img src="{% static 'images/help/dashboard.svg' %}" alt="Illustration du tableau de bord">
+                <p>Cette page donne un résumé rapide de l’activité de Ismo Stage.</p>
+                <ol>
+                    <li>Consultez le nombre de projets et de tâches.</li>
+                    <li>Repérez les tâches en attente, en cours, terminées ou en retard.</li>
+                    <li>Utilisez « Ajouter une tâche » pour créer une nouvelle tâche.</li>
+                    <li>La partie « Dernières tâches » affiche les tâches ajoutées récemment.</li>
+                </ol>
+            {% elif page == 'project_list' %}
+                <h2 id="helpTitle">Aide — Liste des projets</h2>
+                <img src="{% static 'images/help/projects.svg' %}" alt="Illustration de la gestion des projets">
+                <p>Cette page sert à consulter et gérer les projets de la province.</p>
+                <ol>
+                    <li>Recherchez un projet avec la zone de recherche.</li>
+                    <li>Cliquez sur « Ajouter un projet » pour créer un projet.</li>
+                    <li>« Modifier » permet de corriger les informations d’un projet.</li>
+                    <li>« Supprimer » retire définitivement le projet après confirmation.</li>
+                </ol>
+            {% elif page == 'project_create' or page == 'project_update' %}
+                <h2 id="helpTitle">Aide — Formulaire de projet</h2>
+                <img src="{% static 'images/help/form.svg' %}" alt="Illustration d’un formulaire">
+                <p>Remplissez les informations du projet, puis enregistrez.</p>
+                <ol>
+                    <li>Indiquez le nom et la description du projet.</li>
+                    <li>Choisissez la division responsable.</li>
+                    <li>Sélectionnez le responsable, le statut et la date limite.</li>
+                    <li>Cliquez sur « Enregistrer » pour sauvegarder.</li>
+                </ol>
+            {% elif page == 'task_list' %}
+                <h2 id="helpTitle">Aide — Liste des tâches</h2>
+                <img src="{% static 'images/help/tasks.svg' %}" alt="Illustration du suivi des tâches">
+                <p>Cette page permet de suivre toutes les tâches des projets.</p>
+                <ol>
+                    <li>Utilisez la recherche ou le filtre par statut.</li>
+                    <li>Cliquez sur « Ajouter une tâche » pour créer une tâche.</li>
+                    <li>« Historique » affiche les changements enregistrés.</li>
+                    <li>« Modifier » ou « Supprimer » permet de gérer la tâche.</li>
+                </ol>
+            {% elif page == 'task_create' or page == 'task_update' %}
+                <h2 id="helpTitle">Aide — Formulaire de tâche</h2>
+                <img src="{% static 'images/help/form.svg' %}" alt="Illustration d’un formulaire de tâche">
+                <p>Ce formulaire sert à ajouter ou modifier une tâche.</p>
+                <ol>
+                    <li>Choisissez le projet concerné.</li>
+                    <li>Saisissez le titre et la description.</li>
+                    <li>Choisissez le responsable, la priorité et le statut.</li>
+                    <li>Ajoutez une date limite puis cliquez sur « Enregistrer ».</li>
+                </ol>
+            {% elif page == 'task_history' %}
+                <h2 id="helpTitle">Aide — Historique de la tâche</h2>
+                <img src="{% static 'images/help/history.svg' %}" alt="Illustration de l’historique">
+                <p>Cette page présente les actions effectuées sur une tâche.</p>
+                <ol>
+                    <li>La première colonne indique la date et l’heure.</li>
+                    <li>La deuxième colonne indique l’utilisateur responsable.</li>
+                    <li>La troisième colonne explique l’action effectuée.</li>
+                    <li>Utilisez « Modifier la tâche » pour changer ses informations.</li>
+                </ol>
+            {% elif page == 'project_delete' or page == 'task_delete' %}
+                <h2 id="helpTitle">Aide — Confirmation de suppression</h2>
+                <img src="{% static 'images/help/delete.svg' %}" alt="Illustration de confirmation de suppression">
+                <p>Cette page protège contre une suppression accidentelle.</p>
+                <ol>
+                    <li>Vérifiez le nom de l’élément affiché.</li>
+                    <li>Cliquez sur « Oui, supprimer » uniquement si vous êtes certain.</li>
+                    <li>Cliquez sur « Annuler » pour revenir sans supprimer.</li>
+                </ol>
+            {% else %}
+                <h2 id="helpTitle">Aide — Ismo Stage</h2>
+                <img src="{% static 'images/help/general.svg' %}" alt="Illustration d’aide Ismo Stage">
+                <p>Utilisez le menu supérieur pour accéder au tableau de bord, aux projets et aux tâches.</p>
+            {% endif %}
+        {% endwith %}
+    </section>
+</div>
+<script src="{% static 'js/help.js' %}"></script>
