@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ismo Stage{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}">Ismo Stage</a>
+    {% if user.is_authenticated %}
+    <nav>
+        <a href="{% url 'dashboard' %}">Tableau de bord</a>
+        <a href="{% url 'project_list' %}">Projets</a>
+        <a href="{% url 'task_list' %}">Tâches</a>
+        {% if user.is_staff %}<a href="/admin/">Administration</a>{% endif %}
+        <a href="{% url 'logout' %}">Déconnexion</a>
+    </nav>
+    {% endif %}
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

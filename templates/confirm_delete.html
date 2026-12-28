@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Suppression{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>Supprimer {{ type }}</h1>
+    <p>Voulez-vous vraiment supprimer <strong>{{ object }}</strong> ?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button class="danger-button" type="submit">Oui, supprimer</button>
+            <a href="{% url cancel_url %}">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Tableau de bord</h1>
+        <p>Bienvenue {{ user.get_full_name|default:user.username }}.</p>
+    </div>
+</div>
+
+<section class="cards">
+    <article><span>Projets</span><strong>{{ project_count }}</strong></article>
+    <article><span>Tâches</span><strong>{{ task_count }}</strong></article>
+    <article><span>En attente</span><strong>{{ pending_count }}</strong></article>
+    <article><span>En cours</span><strong>{{ progress_count }}</strong></article>
+    <article><span>Terminées</span><strong>{{ finished_count }}</strong></article>
+    <article><span>En retard</span><strong>{{ late_count }}</strong></article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Dernières tâches</h2>
+        <a class="button" href="{% url 'task_create' %}">Ajouter une tâche</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Titre</th><th>Projet</th><th>Responsable</th><th>Statut</th><th>Date limite</th></tr></thead>
+            <tbody>
+            {% for task in recent_tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.project.name }}</td>
+                    <td>{{ task.assigned_to|default:'Non affectée' }}</td>
+                    <td>{{ task.get_status_display }}</td>
+                    <td>{{ task.deadline|date:'d/m/Y'|default:'—' }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Aucune tâche pour le moment.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

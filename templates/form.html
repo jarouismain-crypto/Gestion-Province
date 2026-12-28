@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<!-- Ce formulaire sert aux projets et aux tâches, pour l'ajout et la modification. -->
+<section class="form-card">
+    <h1>{{ title }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <button type="submit">Enregistrer</button>
+            <a href="{% url cancel_url %}">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
