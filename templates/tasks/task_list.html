@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Tâches{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div><h1>Liste des tâches</h1><p>Suivre les tâches et leurs statuts.</p></div>
+    <a class="button" href="{% url 'task_create' %}">Ajouter une tâche</a>
+</div>
+
+<form class="filters" method="get">
+    <input type="text" name="search" value="{{ search }}" placeholder="Rechercher une tâche">
+    <select name="status">
+        <option value="">Tous les statuts</option>
+        {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filtrer</button>
+    <a href="{% url 'task_list' %}">Réinitialiser</a>
+</form>
+
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Titre</th><th>Projet</th><th>Responsable</th><th>Priorité</th><th>Statut</th><th>Date limite</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for task in tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.project.name }}</td>
+            <td>{{ task.assigned_to|default:'Non affectée' }}</td>
+            <td>{{ task.get_priority_display }}</td>
+            <td>{{ task.get_status_display }}</td>
+            <td>
+                {{ task.deadline|date:'d/m/Y'|default:'—' }}
+                {% if task.deadline and task.deadline < today and task.status != 'TERMINEE' %}<small class="late">En retard</small>{% endif %}
+            </td>
+            <td class="actions">
+                <a href="{% url 'task_history' task.id %}">Historique</a>
+                <a href="{% url 'task_update' task.id %}">Modifier</a>
+                <a class="danger" href="{% url 'task_delete' task.id %}">Supprimer</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="7">Aucune tâche trouvée.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

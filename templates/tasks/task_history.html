@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Historique de la tâche{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Historique de la tâche</h1>
+        <p>{{ task.title }} — Projet : {{ task.project.name }}</p>
+    </div>
+    <div class="form-actions">
+        <a class="button" href="{% url 'task_update' task.id %}">Modifier la tâche</a>
+        <a href="{% url 'task_list' %}">Retour aux tâches</a>
+    </div>
+</div>
+
+<div class="task-summary">
+    <p><strong>Responsable :</strong> {{ task.assigned_to|default:'Non affectée' }}</p>
+    <p><strong>Statut :</strong> {{ task.get_status_display }}</p>
+    <p><strong>Priorité :</strong> {{ task.get_priority_display }}</p>
+    <p><strong>Date limite :</strong> {{ task.deadline|date:'d/m/Y'|default:'—' }}</p>
+</div>
+
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Date et heure</th>
+            <th>Utilisateur</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in history %}
+        <tr>
+            <td>{{ item.date|date:'d/m/Y H:i' }}</td>
+            <td>{{ item.user|default:'Utilisateur supprimé' }}</td>
+            <td>{{ item.action }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">Aucune modification enregistrée.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
